@@ -27,7 +27,8 @@
  * @subpackage Woo_Atikul/includes
  * @author     Atikul Islam <mdatikulislam41@gmail.com>
  */
-class Woo_Atikul {
+class Woo_Atikul
+{
 
 	/**
 	 * The loader that's responsible for maintaining and registering all hooks that power
@@ -66,8 +67,9 @@ class Woo_Atikul {
 	 *
 	 * @since    1.0.0
 	 */
-	public function __construct() {
-		if ( defined( 'WOO_ATIKUL_VERSION' ) ) {
+	public function __construct()
+	{
+		if (defined('WOO_ATIKUL_VERSION')) {
 			$this->version = WOO_ATIKUL_VERSION;
 		} else {
 			$this->version = '1.0.0';
@@ -78,7 +80,6 @@ class Woo_Atikul {
 		$this->set_locale();
 		$this->define_admin_hooks();
 		$this->define_public_hooks();
-
 	}
 
 	/**
@@ -97,33 +98,33 @@ class Woo_Atikul {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function load_dependencies() {
+	private function load_dependencies()
+	{
 
 		/**
 		 * The class responsible for orchestrating the actions and filters of the
 		 * core plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-atikul-loader.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-woo-atikul-loader.php';
 
 		/**
 		 * The class responsible for defining internationalization functionality
 		 * of the plugin.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'includes/class-woo-atikul-i18n.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'includes/class-woo-atikul-i18n.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the admin area.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'admin/class-woo-atikul-admin.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'admin/class-woo-atikul-admin.php';
 
 		/**
 		 * The class responsible for defining all actions that occur in the public-facing
 		 * side of the site.
 		 */
-		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-woo-atikul-public.php';
+		require_once plugin_dir_path(dirname(__FILE__)) . 'public/class-woo-atikul-public.php';
 
 		$this->loader = new Woo_Atikul_Loader();
-
 	}
 
 	/**
@@ -135,12 +136,12 @@ class Woo_Atikul {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function set_locale() {
+	private function set_locale()
+	{
 
 		$plugin_i18n = new Woo_Atikul_i18n();
 
-		$this->loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
-
+		$this->loader->add_action('plugins_loaded', $plugin_i18n, 'load_plugin_textdomain');
 	}
 
 	/**
@@ -150,13 +151,13 @@ class Woo_Atikul {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function define_admin_hooks() {
+	private function define_admin_hooks()
+	{
 
-		$plugin_admin = new Woo_Atikul_Admin( $this->get_plugin_name(), $this->get_version() );
+		$plugin_admin = new Woo_Atikul_Admin($this->get_plugin_name(), $this->get_version());
 
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
-		$this->loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
-
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_styles');
+		$this->loader->add_action('admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts');
 	}
 
 	/**
@@ -166,15 +167,17 @@ class Woo_Atikul {
 	 * @since    1.0.0
 	 * @access   private
 	 */
-	private function define_public_hooks() {
+	private function define_public_hooks()
+	{
 
-		$plugin_public = new Woo_Atikul_Public( $this->get_plugin_name(), $this->get_version() );
+		$plugin_public = new Woo_Atikul_Public($this->get_plugin_name(), $this->get_version());
 
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
-		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
-		$this->loader->add_filter( 'woocommerce_locate_template', $plugin_public, 'locate_woocommerce_template', 20, 3 );
-		$this->loader->add_filter( 'woocommerce_order_button_text', $plugin_public, 'checkout_order_button_text' );
+		$this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_styles');
+		$this->loader->add_action('wp_enqueue_scripts', $plugin_public, 'enqueue_scripts');
+		$this->loader->add_filter('woocommerce_locate_template', $plugin_public, 'locate_woocommerce_template', 20, 3);
+		$this->loader->add_action('woocommerce_review_order_before_payment', $plugin_public, 'display_payment_method_title');
 
+		$this->loader->add_filter('woocommerce_order_button_text', $plugin_public, 'checkout_order_button_text');
 	}
 
 	/**
@@ -182,7 +185,8 @@ class Woo_Atikul {
 	 *
 	 * @since    1.0.0
 	 */
-	public function run() {
+	public function run()
+	{
 		$this->loader->run();
 	}
 
@@ -193,7 +197,8 @@ class Woo_Atikul {
 	 * @since     1.0.0
 	 * @return    string    The name of the plugin.
 	 */
-	public function get_plugin_name() {
+	public function get_plugin_name()
+	{
 		return $this->plugin_name;
 	}
 
@@ -203,7 +208,8 @@ class Woo_Atikul {
 	 * @since     1.0.0
 	 * @return    Woo_Atikul_Loader    Orchestrates the hooks of the plugin.
 	 */
-	public function get_loader() {
+	public function get_loader()
+	{
 		return $this->loader;
 	}
 
@@ -213,8 +219,8 @@ class Woo_Atikul {
 	 * @since     1.0.0
 	 * @return    string    The version number of the plugin.
 	 */
-	public function get_version() {
+	public function get_version()
+	{
 		return $this->version;
 	}
-
 }

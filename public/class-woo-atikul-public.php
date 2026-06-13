@@ -20,7 +20,8 @@
  * @subpackage Woo_Atikul/public
  * @author     Atikul Islam <mdatikulislam41@gmail.com>
  */
-class Woo_Atikul_Public {
+class Woo_Atikul_Public
+{
 
 	/**
 	 * The ID of this plugin.
@@ -41,17 +42,26 @@ class Woo_Atikul_Public {
 	private $version;
 
 	/**
+	 * Whether the checkout summary error has already been added this request.
+	 *
+	 * @since    1.0.0
+	 * @access   private
+	 * @var      bool
+	 */
+	private $checkout_error_notice_added = false;
+
+	/**
 	 * Initialize the class and set its properties.
 	 *
 	 * @since    1.0.0
 	 * @param      string    $plugin_name       The name of the plugin.
 	 * @param      string    $version    The version of this plugin.
 	 */
-	public function __construct( $plugin_name, $version ) {
+	public function __construct($plugin_name, $version)
+	{
 
 		$this->plugin_name = $plugin_name;
 		$this->version = $version;
-
 	}
 
 	/**
@@ -59,7 +69,8 @@ class Woo_Atikul_Public {
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_styles() {
+	public function enqueue_styles()
+	{
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -73,10 +84,9 @@ class Woo_Atikul_Public {
 		 * class.
 		 */
 
-		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
-			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/woo-atikul-public.css', array(), $this->version, 'all' );
+		if (function_exists('is_cart') && (is_cart() || is_checkout())) {
+			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/woo-atikul-public.css', array(), $this->version, 'all');
 		}
-
 	}
 
 	/**
@@ -84,7 +94,8 @@ class Woo_Atikul_Public {
 	 *
 	 * @since    1.0.0
 	 */
-	public function enqueue_scripts() {
+	public function enqueue_scripts()
+	{
 
 		/**
 		 * This function is provided for demonstration purposes only.
@@ -98,10 +109,9 @@ class Woo_Atikul_Public {
 		 * class.
 		 */
 
-		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
-			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/woo-atikul-public.js', array( 'jquery' ), $this->version, true );
+		if (function_exists('is_cart') && (is_cart() || is_checkout())) {
+			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/woo-atikul-public.js', array('jquery'), $this->version, true);
 		}
-
 	}
 
 	/**
@@ -113,17 +123,36 @@ class Woo_Atikul_Public {
 	 * @param    string $template_path WooCommerce template path.
 	 * @return   string
 	 */
-	public function locate_woocommerce_template( $template, $template_name, $template_path ) {
+	public function locate_woocommerce_template($template, $template_name, $template_path)
+	{
 
-		$plugin_template = plugin_dir_path( dirname( __FILE__ ) ) . 'templates/' . $template_path . $template_name;
+		$plugin_template = plugin_dir_path(dirname(__FILE__)) . 'templates/' . $template_path . $template_name;
 
-		if ( file_exists( $plugin_template ) ) {
+		if (file_exists($plugin_template)) {
 			return $plugin_template;
 		}
 
 		return $template;
-
 	}
+
+	/**
+	 * Display a title before the payment methods on checkout.
+	 *
+	 * @since    1.0.0
+	 */
+	public function display_payment_method_title()
+	{
+		echo '<h3 class="woo-atikul-payment-title">' . esc_html__('Payment Method', 'woo-atikul') . '</h3>';
+	}
+
+	/**
+	 * Replace checkout's long validation error list with one summary line.
+	 *
+	 * @since    1.0.0
+	 * @param    string $message WooCommerce error message.
+	 * @return   string
+	 */
+
 
 	/**
 	 * Customize the checkout submit button text.
@@ -131,10 +160,9 @@ class Woo_Atikul_Public {
 	 * @since    1.0.0
 	 * @return   string
 	 */
-	public function checkout_order_button_text() {
+	public function checkout_order_button_text()
+	{
 
-		return __( 'Place order and pay', 'woo-atikul' );
-
+		return __('Place order and pay', 'woo-atikul');
 	}
-
 }

@@ -10,53 +10,53 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="woo-atikul-checkout-review">
-	<div class="woo-atikul-checkout-products">
-		<div class="woo-atikul-checkout-products__head">
-			<span><?php esc_html_e( 'Product', 'woocommerce' ); ?></span>
-			<span><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?></span>
-		</div>
+	<table class="shop_table woocommerce-checkout-review-order-table woo-atikul-checkout-totals">
+		<tbody class="woo-atikul-checkout-products-table">
+			<tr class="woo-atikul-checkout-products-row">
+				<td colspan="2">
+					<div class="woo-atikul-checkout-products">
+						<div class="woo-atikul-checkout-products__head">
+							<span><?php esc_html_e( 'Product', 'woocommerce' ); ?></span>
+							<span><?php esc_html_e( 'Subtotal', 'woocommerce' ); ?></span>
+						</div>
 
-		<?php
-		do_action( 'woocommerce_review_order_before_cart_contents' );
-
-		foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
-			$_product = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
-
-			if ( $_product && $_product->exists() && $cart_item['quantity'] > 0 && apply_filters( 'woocommerce_checkout_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
-				$product_name = apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key );
-				$thumbnail    = apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key );
-				?>
-				<div class="woo-atikul-checkout-product <?php echo esc_attr( apply_filters( 'woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key ) ); ?>">
-					<div class="woo-atikul-checkout-product__thumb">
 						<?php
-						if ( ! $thumbnail ) {
-							echo '<span>' . esc_html__( 'Item', 'woo-atikul' ) . '</span>';
-						} else {
-							echo $thumbnail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+						do_action( 'woocommerce_review_order_before_cart_contents' );
+
+						foreach ( WC()->cart->get_cart() as $cart_item_key => $cart_item ) {
+							$_product = apply_filters( 'woocommerce_cart_item_product', $cart_item['data'], $cart_item, $cart_item_key );
+
+							if ( $_product && $_product->exists() && $cart_item['quantity'] > 0 && apply_filters( 'woocommerce_checkout_cart_item_visible', true, $cart_item, $cart_item_key ) ) {
+								$product_name = apply_filters( 'woocommerce_cart_item_name', $_product->get_name(), $cart_item, $cart_item_key );
+								$thumbnail    = apply_filters( 'woocommerce_cart_item_thumbnail', $_product->get_image(), $cart_item, $cart_item_key );
+								?>
+								<div class="woo-atikul-checkout-product <?php echo esc_attr( apply_filters( 'woocommerce_cart_item_class', 'cart_item', $cart_item, $cart_item_key ) ); ?>">
+									<div class="woo-atikul-checkout-product__thumb">
+										<?php
+										if ( ! $thumbnail ) {
+											echo '<span>' . esc_html__( 'Item', 'woo-atikul' ) . '</span>';
+										} else {
+											echo $thumbnail; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+										}
+										?>
+									</div>
+									<div class="woo-atikul-checkout-product__body">
+										<strong><?php echo wp_kses_post( $product_name ); ?></strong>
+										<?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', ' <span class="product-quantity">' . sprintf( '&times;&nbsp;%s', $cart_item['quantity'] ) . '</span>', $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+										<?php echo wc_get_formatted_cart_item_data( $cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									</div>
+									<div class="woo-atikul-checkout-product__total">
+										<?php echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
+									</div>
+								</div>
+								<?php
+							}
 						}
+
+						do_action( 'woocommerce_review_order_after_cart_contents' );
 						?>
 					</div>
-					<div class="woo-atikul-checkout-product__body">
-						<strong><?php echo wp_kses_post( $product_name ); ?></strong>
-						<?php echo apply_filters( 'woocommerce_checkout_cart_item_quantity', ' <span class="product-quantity">' . sprintf( '&times;&nbsp;%s', $cart_item['quantity'] ) . '</span>', $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-						<?php echo wc_get_formatted_cart_item_data( $cart_item ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-					<div class="woo-atikul-checkout-product__total">
-						<?php echo apply_filters( 'woocommerce_cart_item_subtotal', WC()->cart->get_product_subtotal( $_product, $cart_item['quantity'] ), $cart_item, $cart_item_key ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
-					</div>
-				</div>
-				<?php
-			}
-		}
-
-		do_action( 'woocommerce_review_order_after_cart_contents' );
-		?>
-	</div>
-
-	<table class="shop_table woocommerce-checkout-review-order-table woo-atikul-checkout-totals">
-		<tbody class="screen-reader-text">
-			<tr>
-				<td><?php esc_html_e( 'Order totals', 'woo-atikul' ); ?></td>
+				</td>
 			</tr>
 		</tbody>
 		<tfoot>
