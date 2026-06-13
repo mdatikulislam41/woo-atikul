@@ -84,8 +84,19 @@ class Woo_Atikul_Public
 		 * class.
 		 */
 
-		if (function_exists('is_cart') && (is_cart() || is_checkout())) {
-			wp_enqueue_style($this->plugin_name, plugin_dir_url(__FILE__) . 'css/woo-atikul-public.css', array(), $this->version, 'all');
+		if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+			wp_enqueue_style(
+				$this->plugin_name . '-thankyou',
+				plugin_dir_url( __FILE__ ) . 'css/woo-atikul-thankyou.css',
+				array(),
+				$this->version,
+				'all'
+			);
+			return;
+		}
+
+		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
+			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/woo-atikul-public.css', array(), $this->version, 'all' );
 		}
 	}
 
@@ -109,8 +120,12 @@ class Woo_Atikul_Public
 		 * class.
 		 */
 
-		if (function_exists('is_cart') && (is_cart() || is_checkout())) {
-			wp_enqueue_script($this->plugin_name, plugin_dir_url(__FILE__) . 'js/woo-atikul-public.js', array('jquery'), $this->version, true);
+		if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+			return;
+		}
+
+		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
+			wp_enqueue_script( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'js/woo-atikul-public.js', array( 'jquery' ), $this->version, true );
 		}
 	}
 
@@ -164,5 +179,119 @@ class Woo_Atikul_Public
 	{
 
 		return __('Place order and pay', 'woo-atikul');
+	}
+
+	/**
+	 * Customize the thank you page message for unpaid orders.
+	 *
+	 * @since    1.0.0
+	 * @param    string         $message Default thank you message.
+	 * @param    WC_Order|false $order   Order object or false.
+	 * @return   string
+	 */
+	public function thankyou_order_received_text( $message, $order )
+	{
+		if ( ! $order instanceof WC_Order ) {
+			return $message;
+		}
+
+		if ( $order->has_status( 'failed' ) ) {
+			return __( 'Unfortunately, your payment failed', 'woo-atikul' );
+		}
+
+		if ( $order->needs_payment() && ! $order->is_paid() ) {
+			return __( 'Your order has been received and is awaiting payment.', 'woo-atikul' );
+		}
+
+		return $message;
+	}
+
+	/**
+	 * Build the compact awaiting-payment instruction shown below the heading.
+	 *
+	 * @since    1.0.0
+	 * @param    string         $instruction Default instruction.
+	 * @param    WC_Order|false $order       Order object or false.
+	 * @return   string
+	 */
+	public function pending_payment_instruction( $instruction, $order )
+	{
+		if ( ! $order instanceof WC_Order || ! $order->needs_payment() || $order->is_paid() || $order->has_status( 'failed' ) ) {
+			return $instruction;
+		}
+
+		$amount       = wp_strip_all_tags( $order->get_formatted_order_total() );
+		$order_number = $order->get_order_number();
+
+		if ( 'bacs' === $order->get_payment_method() ) {
+			$bank_account = $this->get_bacs_bank_account_reference( $order );
+
+			if ( $bank_account ) {
+				return sprintf(
+					/* translators: 1: order total, 2: IBAN or account number, 3: order number */
+					__( 'Awaiting payment. Transfer %1$s to IBAN %2$s, quoting order number %3$s.', 'woo-atikul' ),
+					$amount,
+					$bank_account,
+					$order_number
+				);
+			}
+		}
+
+		return sprintf(
+			/* translators: 1: order total, 2: order number */
+			__( 'Awaiting payment. Please pay %1$s, quoting order number %2$s.', 'woo-atikul' ),
+			$amount,
+			$order_number
+		);
+	}
+
+	/**
+	 * Hide default gateway thank-you output when using the compact pending layout.
+	 *
+	 * @since    1.0.0
+	 * @param    int $order_id Order ID.
+	 */
+	public function suppress_default_pending_payment_output( $order_id )
+	{
+		$order = wc_get_order( $order_id );
+
+		if ( ! $order instanceof WC_Order || ! $order->needs_payment() || $order->is_paid() || $order->has_status( 'failed' ) ) {
+			return;
+		}
+
+		$gateways = WC()->payment_gateways()->payment_gateways();
+		$method   = $order->get_payment_method();
+
+		if ( empty( $gateways[ $method ] ) ) {
+			return;
+		}
+
+		remove_action( 'woocommerce_thankyou_' . $method, array( $gateways[ $method ], 'thankyou_page' ) );
+	}
+
+	/**
+	 * Get the first configured BACS IBAN or account number.
+	 *
+	 * @since    1.0.0
+	 * @param    WC_Order $order Order object.
+	 * @return   string
+	 */
+	private function get_bacs_bank_account_reference( WC_Order $order )
+	{
+		$gateways = WC()->payment_gateways()->payment_gateways();
+
+		if ( empty( $gateways['bacs'] ) || empty( $gateways['bacs']->account_details ) || ! is_array( $gateways['bacs']->account_details ) ) {
+			return '';
+		}
+
+		foreach ( $gateways['bacs']->account_details as $account ) {
+			if ( ! empty( $account['iban'] ) ) {
+				return $account['iban'];
+			}
+		}
+
+		$account = reset( $gateways['bacs']->account_details );
+
+		return ! empty( $account['account_number'] ) ? $account['account_number'] : '';
 	}
 }

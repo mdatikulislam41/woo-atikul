@@ -1466,3 +1466,6 @@ button#place_order {
 ul.woocommerce-error a {
   margin-inline-start: 30px !important;
 }
+a.showcoupon:hover {
+  color: var(--woo-atikul-text) !important;
+}
