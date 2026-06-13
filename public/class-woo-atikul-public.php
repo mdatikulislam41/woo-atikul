@@ -125,4 +125,16 @@ class Woo_Atikul_Public {
 
 	}
 
+	/**
+	 * Customize the checkout submit button text.
+	 *
+	 * @since    1.0.0
+	 * @return   string
+	 */
+	public function checkout_order_button_text() {
+
+		return __( 'Place order and pay', 'woo-atikul' );
+
+	}
+
 }

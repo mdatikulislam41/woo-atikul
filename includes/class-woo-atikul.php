@@ -173,6 +173,7 @@ class Woo_Atikul {
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
 		$this->loader->add_filter( 'woocommerce_locate_template', $plugin_public, 'locate_woocommerce_template', 20, 3 );
+		$this->loader->add_filter( 'woocommerce_order_button_text', $plugin_public, 'checkout_order_button_text' );
 
 	}
 
