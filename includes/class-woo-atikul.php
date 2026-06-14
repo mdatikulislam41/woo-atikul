@@ -185,6 +185,9 @@ class Woo_Atikul
 		$this->loader->add_action('woocommerce_before_checkout_form', $plugin_public, 'render_checkout_page_header', 1);
 		$this->loader->add_action('woocommerce_before_cart', $plugin_public, 'render_cart_page_header', 1);
 		$this->loader->add_action('woocommerce_cart_is_empty', $plugin_public, 'render_cart_page_header', 1);
+		$this->loader->add_action('woocommerce_before_customer_login_form', $plugin_public, 'render_myaccount_page_header', 1);
+
+		// $this->loader->add_action('woocommerce_account_content', $plugin_public, 'render_myaccount_page_header', 1);
 	}
 
 	/**

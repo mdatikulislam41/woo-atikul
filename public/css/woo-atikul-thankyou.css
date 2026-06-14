@@ -10,6 +10,7 @@
   --woo-atikul-notice-bg: #e8f5f2;
   --woo-atikul-notice-text: #1f6f5d;
   --woo-atikul-layout-top: 12.5rem;
+  --woo-atikul-letter-spacing: 0.12em;
 
   color: var(--woo-atikul-text);
 }
@@ -34,7 +35,7 @@
   color: var(--woo-atikul-green);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -168,7 +169,7 @@
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -263,7 +264,7 @@
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -336,7 +337,7 @@
   color: var(--woo-atikul-text);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -437,7 +438,7 @@
   color: var(--woo-atikul-text);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -462,7 +463,7 @@
   flex: 1 1 auto;
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }

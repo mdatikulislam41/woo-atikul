@@ -10,10 +10,9 @@ body.logged-in.woocommerce-account .woocommerce-page {
   --woo-atikul-green: #1f6f5d;
   --woo-atikul-green-dark: #185748;
   --woo-atikul-layout-top: 12.5rem;
-
+  --woo-atikul-letter-spacing: 0.12em;
   color: var(--woo-atikul-text);
 }
-
 /* Page shell */
 body.logged-in.woocommerce-account .woocommerce {
   display: flex;
@@ -23,7 +22,7 @@ body.logged-in.woocommerce-account .woocommerce {
   width: min(100%, 1200px);
   margin-right: auto;
   margin-left: auto;
-  /* margin-block-start: var(--woo-atikul-layout-top); */
+  margin-block-start: var(--woo-atikul-layout-top);
   margin-block-end: 6.25rem;
 }
 
@@ -38,7 +37,7 @@ body.logged-in.woocommerce-account .wp-block-post-title::before {
   content: "ACCOUNT";
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -171,7 +170,7 @@ body.logged-in.woocommerce-account .woocommerce-MyAccount-content {
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -221,7 +220,7 @@ body.logged-in.woocommerce-account .woocommerce-MyAccount-content label {
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -340,7 +339,7 @@ body.logged-in.woocommerce-account
   th {
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   text-transform: uppercase;
 }
 
@@ -389,7 +388,7 @@ body.logged-in.woocommerce-account
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
 }
@@ -771,7 +770,7 @@ body.logged-in.woocommerce-account .woo-back-to-addresses {
   color: var(--woo-atikul-muted);
   font-size: 10px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-decoration: none;
   text-transform: uppercase;
@@ -899,7 +898,7 @@ body.logged-in.woocommerce-account .woocommerce-Address-title .edit {
   align-items: center;
   gap: 6px;
   font-weight: 700;
-  letter-spacing: 2px;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1;
   text-decoration: none;
   text-transform: uppercase;
