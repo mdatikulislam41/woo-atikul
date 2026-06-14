@@ -661,7 +661,7 @@ a.atik_checkout_button {
 .woocommerce-checkout .woocommerce-error,
 .woocommerce-checkout .woocommerce-message {
   border-radius: 9px;
-  background: #ffffff;
+  background: #ffffff !important;
   color: var(--woo-atikul-text);
   font-size: 14px;
   line-height: 1.45;
@@ -678,7 +678,7 @@ a.atik_checkout_button {
 }
 
 .woocommerce-checkout .woocommerce-info a {
-  color: var(--woo-atikul-text);
+  color: var(--woo-atikul-text) !important;
   text-decoration: underline;
   text-underline-offset: 3px;
 }
@@ -1174,7 +1174,7 @@ a.atik_checkout_button {
   justify-content: center;
   border: 1px solid var(--woo-atikul-green);
   border-radius: 999px;
-  background: var(--woo-atikul-green);
+  background: var(--woo-atikul-green) !important;
   color: #ffffff;
   font-size: 15px;
   font-weight: 600;

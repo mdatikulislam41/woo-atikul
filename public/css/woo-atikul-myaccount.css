@@ -1,0 +1,407 @@
+body.woocommerce-account:not(.logged-in) .woocommerce,
+body.woocommerce-account:not(.logged-in) .woocommerce-page {
+  --woo-atikul-border: #ded8ce;
+  --woo-atikul-border-dark: #cfc7bb;
+  --woo-atikul-text: #111111;
+  --woo-atikul-muted: #69645c;
+  --woo-atikul-surface: #fbfaf7;
+  --woo-atikul-green: #1f6f5d;
+  --woo-atikul-green-dark: #185748;
+  --woo-atikul-layout-top: 12.5rem;
+
+  color: var(--woo-atikul-text);
+}
+
+/* Page title area */
+body.woocommerce-account:not(.logged-in) .entry-header,
+body.woocommerce-account:not(.logged-in) .page-header,
+body.woocommerce-account:not(.logged-in) .woocommerce-account-header {
+  margin-bottom: 28px;
+}
+
+body.woocommerce-account:not(.logged-in) .entry-header::before,
+body.woocommerce-account:not(.logged-in) .page-header::before,
+body.woocommerce-account:not(.logged-in) h1.entry-title::before,
+body.woocommerce-account:not(.logged-in) .wp-block-post-title::before {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--woo-atikul-green);
+  content: "ACCOUNT";
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+body.woocommerce-account:not(.logged-in) h1,
+body.woocommerce-account:not(.logged-in) .entry-title,
+body.woocommerce-account:not(.logged-in) .wp-block-post-title,
+body.woocommerce-account:not(.logged-in) .page-title {
+  margin: 0 0 16px;
+  color: var(--woo-atikul-text);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce > p,
+body.woocommerce-account:not(.logged-in) .woocommerce-account-intro,
+body.woocommerce-account:not(.logged-in) .entry-content > p:first-of-type {
+  margin: 0 0 32px;
+  color: var(--woo-atikul-text);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.woocommerce-account:not(.logged-in)
+  .woocommerce:has(#customer_login)::before {
+  display: block;
+  margin-bottom: 32px;
+  color: var(--woo-atikul-text);
+  content: "You're not logged in. Log in or create an account.";
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce {
+  width: min(100%, 1200px);
+  margin-right: auto;
+  margin-left: auto;
+  /* margin-block-start: var(--woo-atikul-layout-top); */
+  margin-block-end: 6.25rem;
+}
+
+/* Two-column login / register layout */
+body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
+body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
+  display: flex;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login .col-1,
+body.woocommerce-account:not(.logged-in) #customer_login .col-2,
+body.woocommerce-account:not(.logged-in) #customer_login .u-column1,
+body.woocommerce-account:not(.logged-in) #customer_login .u-column2 {
+  float: none;
+  width: 100%;
+  min-width: 0;
+  padding: 0 40px;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login .col-1,
+body.woocommerce-account:not(.logged-in) #customer_login .u-column1 {
+  padding-left: 0;
+  border-right: 1px solid var(--woo-atikul-border);
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login .col-2,
+body.woocommerce-account:not(.logged-in) #customer_login .u-column2 {
+  padding-right: 0;
+}
+
+/* Section headings */
+body.woocommerce-account:not(.logged-in) #customer_login h2 {
+  margin: 0 0 22px;
+  color: var(--woo-atikul-text);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* Form rows */
+body.woocommerce-account:not(.logged-in) #customer_login .form-row {
+  float: none;
+  width: 100%;
+  margin: 0 0 18px;
+  padding: 0;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login label,
+label[for="user_login"] {
+  display: flex;
+  color: var(--woo-atikul-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  margin-inline-end: 0.625rem;
+  margin-block-end: 0.625rem;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login label .required,
+body.woocommerce-account:not(.logged-in) #customer_login abbr.required {
+  color: var(--woo-atikul-green);
+  text-decoration: none;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login input.input-text,
+body.woocommerce-account:not(.logged-in) #customer_login .woocommerce-Input,
+.lost_reset_password input#user_login {
+  width: 100%;
+  min-height: 56px;
+  padding: 0 14px;
+  border: 1px solid var(--woo-atikul-border);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--woo-atikul-text);
+  font-size: 15px;
+  line-height: 56px;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login input.input-text:focus,
+body.woocommerce-account:not(.logged-in)
+  #customer_login
+  .woocommerce-Input:focus {
+  outline: none;
+  border-color: var(--woo-atikul-text);
+}
+
+/* Password visibility toggle */
+body.woocommerce-account:not(.logged-in) #customer_login .password-input {
+  display: block;
+  position: relative;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login .password-input input {
+  padding-right: 48px;
+}
+
+body.woocommerce-account:not(.logged-in) #customer_login .show-password-input,
+body.woocommerce-account:not(.logged-in) #customer_login .hide-password-input {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--woo-atikul-muted);
+  transform: translateY(-50%);
+  cursor: pointer;
+}
+
+/* Login actions row */
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login
+  .form-row:has(.woocommerce-form-login__submit),
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login
+  .form-row:has(button[name="login"]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 24px;
+  margin-bottom: 14px;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce-form-login__rememberme {
+  display: inline-flex;
+  gap: 9px;
+  align-items: center;
+  order: 1;
+  margin: 0;
+  color: var(--woo-atikul-text);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login__rememberme
+  input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: var(--woo-atikul-green);
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce-form-login__submit,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login
+  button[name="login"] {
+  order: 2;
+  min-height: 52px;
+  margin: 0;
+  padding: 0 28px;
+  border: 1px solid var(--woo-atikul-green);
+  border-radius: 999px;
+  background: var(--woo-atikul-green);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce-form-login__submit:hover,
+body.woocommerce-account:not(.logged-in) .woocommerce-form-login__submit:focus,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login
+  button[name="login"]:hover,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-login
+  button[name="login"]:focus,
+form.woocommerce-ResetPassword.lost_reset_password button[type="submit"] {
+  border-color: var(--woo-atikul-green-dark) !important;
+  background: var(--woo-atikul-green-dark) !important;
+  color: #ffffff !important;
+}
+
+/* Lost password */
+body.woocommerce-account:not(.logged-in) .woocommerce-LostPassword,
+body.woocommerce-account:not(.logged-in) p.lost_password {
+  margin: 0;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce-LostPassword a,
+body.woocommerce-account:not(.logged-in) p.lost_password a {
+  color: var(--woo-atikul-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-decoration: underline;
+  text-transform: uppercase;
+  text-underline-offset: 3px;
+}
+
+/* Register privacy / helper text */
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  .woocommerce-privacy-policy-text,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  .form-row-wide:not(:has(input)):not(:has(button)) {
+  margin-bottom: 20px;
+  color: var(--woo-atikul-muted);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.45;
+  text-transform: none;
+}
+
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  .woocommerce-privacy-policy-text
+  p {
+  margin: 0;
+}
+
+/* Register button */
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  .form-row:has(.woocommerce-form-register__submit),
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  .form-row:has(button[name="register"]) {
+  margin-top: 24px;
+  margin-bottom: 0;
+}
+
+body.woocommerce-account:not(.logged-in) .woocommerce-form-register__submit,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  button[name="register"],
+form.woocommerce-ResetPassword.lost_reset_password button[type="submit"] {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0 28px;
+  border: 1px solid var(--woo-atikul-green);
+  border-radius: 999px !important;
+  background: var(--woo-atikul-green);
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+}
+
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register__submit:hover,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register__submit:focus,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  button[name="register"]:hover,
+body.woocommerce-account:not(.logged-in)
+  .woocommerce-form-register
+  button[name="register"]:focus {
+  border-color: var(--woo-atikul-green-dark);
+  background: var(--woo-atikul-green-dark);
+  color: #ffffff;
+}
+
+/* Notices */
+body.woocommerce-account:not(.logged-in) .woocommerce-error,
+body.woocommerce-account:not(.logged-in) .woocommerce-info,
+body.woocommerce-account:not(.logged-in) .woocommerce-message {
+  margin-bottom: 24px;
+  border-radius: 12px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  body.woocommerce-account:not(.logged-in) .woocommerce {
+    width: min(100% - 32px, 1200px);
+  }
+
+  body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
+  body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
+    flex-direction: column;
+    gap: 0px;
+  }
+
+  body.woocommerce-account:not(.logged-in) #customer_login .col-1,
+  body.woocommerce-account:not(.logged-in) #customer_login .col-2,
+  body.woocommerce-account:not(.logged-in) #customer_login .u-column1,
+  body.woocommerce-account:not(.logged-in) #customer_login .u-column2 {
+    padding: 0;
+    border-right: 0;
+  }
+
+  body.woocommerce-account:not(.logged-in) #customer_login .col-1,
+  body.woocommerce-account:not(.logged-in) #customer_login .u-column1 {
+    padding-bottom: 40px;
+    border-bottom: 0px solid var(--woo-atikul-border);
+  }
+}
+
+@media (max-width: 768px) {
+  body.woocommerce-account:not(.logged-in) .woocommerce {
+    margin-block-start: 5rem;
+    margin-block-end: 4.5rem;
+  }
+
+  body.woocommerce-account:not(.logged-in)
+    .woocommerce-form-login
+    .form-row:has(.woocommerce-form-login__submit),
+  body.woocommerce-account:not(.logged-in)
+    .woocommerce-form-login
+    .form-row:has(button[name="login"]) {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body.woocommerce-account:not(.logged-in) .woocommerce-form-login__submit,
+  body.woocommerce-account:not(.logged-in)
+    .woocommerce-form-login
+    button[name="login"],
+  body.woocommerce-account:not(.logged-in) .woocommerce-form-register__submit,
+  body.woocommerce-account:not(.logged-in)
+    .woocommerce-form-register
+    button[name="register"] {
+    width: 100%;
+  }
+}
+
+@media (max-width: 700px) {
+  body.woocommerce-account:not(.logged-in) .woocommerce {
+    width: min(100% - 16px, 1200px);
+  }
+}

@@ -742,3 +742,7 @@
 .woocommerce ul.order_details li {
   margin-inline-start: 20px !important;
 }
+.woo-atikul-thankyou-payment-info {
+  margin: 0 0 40px;
+  display: none;
+}

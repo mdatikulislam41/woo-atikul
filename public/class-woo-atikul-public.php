@@ -95,6 +95,28 @@ class Woo_Atikul_Public
 			return;
 		}
 
+		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() ) {
+			wp_enqueue_style(
+				$this->plugin_name . '-myaccount',
+				plugin_dir_url( __FILE__ ) . 'css/woo-atikul-myaccount.css',
+				array(),
+				$this->version,
+				'all'
+			);
+			return;
+		}
+
+		if ( function_exists( 'is_account_page' ) && is_account_page() && is_user_logged_in() ) {
+			wp_enqueue_style(
+				$this->plugin_name . '-myaccount-dashboard',
+				plugin_dir_url( __FILE__ ) . 'css/woo-atikul-myaccount-dashboard.css',
+				array(),
+				$this->version,
+				'all'
+			);
+			return;
+		}
+
 		if ( function_exists( 'is_cart' ) && ( is_cart() || is_checkout() ) ) {
 			wp_enqueue_style( $this->plugin_name, plugin_dir_url( __FILE__ ) . 'css/woo-atikul-public.css', array(), $this->version, 'all' );
 		}
@@ -121,6 +143,14 @@ class Woo_Atikul_Public
 		 */
 
 		if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
+			return;
+		}
+
+		if ( function_exists( 'is_account_page' ) && is_account_page() && ! is_user_logged_in() ) {
+			return;
+		}
+
+		if ( function_exists( 'is_account_page' ) && is_account_page() && is_user_logged_in() ) {
 			return;
 		}
 
