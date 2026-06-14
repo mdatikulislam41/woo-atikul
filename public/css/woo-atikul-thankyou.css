@@ -6,6 +6,7 @@
   --woo-atikul-surface: #fbfaf7;
   --woo-atikul-green: #1f6f5d;
   --woo-atikul-green-dark: #185748;
+  --woo-atikul-white: #ffffff;
   --woo-atikul-notice-bg: #e8f5f2;
   --woo-atikul-notice-text: #1f6f5d;
   --woo-atikul-layout-top: 12.5rem;
@@ -299,6 +300,16 @@
   background: var(--woo-atikul-muted);
 }
 
+.woo-atikul-thankyou-status--completed {
+  border-color: transparent;
+  background: #e4f3ee;
+  color: var(--woo-atikul-green);
+}
+
+.woo-atikul-thankyou-status--completed .woo-atikul-thankyou-status__dot {
+  background: var(--woo-atikul-green);
+}
+
 /* Order details section */
 .woo-atikul-thankyou-details {
   margin-bottom: 36px;
@@ -416,7 +427,7 @@
   margin: 0;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 16px;
-  background: #f9f8f6;
+  background: var(--woo-atikul-white);
   overflow: hidden;
 }
 

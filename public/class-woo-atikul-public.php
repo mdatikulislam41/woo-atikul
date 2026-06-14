@@ -114,6 +114,17 @@ class Woo_Atikul_Public
 				$this->version,
 				'all'
 			);
+
+			if ( function_exists( 'is_wc_endpoint_url' ) && is_wc_endpoint_url( 'view-order' ) ) {
+				wp_enqueue_style(
+					$this->plugin_name . '-thankyou',
+					plugin_dir_url( __FILE__ ) . 'css/woo-atikul-thankyou.css',
+					array( $this->plugin_name . '-myaccount-dashboard' ),
+					$this->version,
+					'all'
+				);
+			}
+
 			return;
 		}
 
@@ -323,5 +334,24 @@ class Woo_Atikul_Public
 		$account = reset( $gateways['bacs']->account_details );
 
 		return ! empty( $account['account_number'] ) ? $account['account_number'] : '';
+	}
+
+	/**
+	 * Back link on the edit billing/shipping address form.
+	 *
+	 * @since    1.0.0
+	 */
+	public function render_back_to_addresses_link() {
+		global $wp;
+
+		if ( empty( $wp->query_vars['edit-address'] ) ) {
+			return;
+		}
+
+		printf(
+			'<a href="%s" class="woo-back-to-addresses">%s</a>',
+			esc_url( wc_get_account_endpoint_url( 'edit-address' ) ),
+			esc_html__( 'Back to addresses', 'woo-atikul' )
+		);
 	}
 }

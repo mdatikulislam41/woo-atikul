@@ -116,3 +116,11 @@ if ( ! empty( $actions ) ) :
 endif;
 
 do_action( 'woocommerce_after_order_details', $order );
+
+if ( ! is_order_received_page() ) {
+	$show_customer_details = $order->get_user_id() === get_current_user_id();
+
+	if ( $show_customer_details ) {
+		wc_get_template( 'order/order-details-customer.php', array( 'order' => $order ) );
+	}
+}
