@@ -337,6 +337,58 @@ class Woo_Atikul_Public
 	}
 
 	/**
+	 * Cart breadcrumb and page heading.
+	 *
+	 * @since    1.0.0
+	 */
+	public function render_cart_page_header() {
+		static $rendered = false;
+
+		if ( $rendered || ! is_cart() ) {
+			return;
+		}
+
+		$rendered = true;
+		?>
+		<nav class="woo-atikul-cart-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'woo-atikul' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'woo-atikul' ); ?></a>
+			<span class="woo-atikul-cart-breadcrumb__sep" aria-hidden="true">/</span>
+			<span class="woo-atikul-cart-breadcrumb__current"><?php esc_html_e( 'Cart', 'woo-atikul' ); ?></span>
+		</nav>
+		<header class="woo-atikul-cart-header">
+			<span class="woo-atikul-cart-header__label"><?php esc_html_e( 'Cart', 'woo-atikul' ); ?></span>
+			<h1 class="woo-atikul-cart-header__title"><?php esc_html_e( 'Cart', 'woo-atikul' ); ?></h1>
+			<hr class="woo-atikul-cart-header__divider">
+		</header>
+		<?php
+	}
+
+	/**
+	 * Checkout breadcrumb and page heading.
+	 *
+	 * @since    1.0.0
+	 */
+	public function render_checkout_page_header() {
+		if ( is_order_received_page() ) {
+			return;
+		}
+		?>
+		<nav class="woo-atikul-checkout-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'woo-atikul' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'woo-atikul' ); ?></a>
+			<span class="woo-atikul-checkout-breadcrumb__sep" aria-hidden="true">/</span>
+			<a href="<?php echo esc_url( wc_get_cart_url() ); ?>"><?php esc_html_e( 'Cart', 'woo-atikul' ); ?></a>
+			<span class="woo-atikul-checkout-breadcrumb__sep" aria-hidden="true">/</span>
+			<span class="woo-atikul-checkout-breadcrumb__current"><?php esc_html_e( 'Checkout', 'woo-atikul' ); ?></span>
+		</nav>
+		<header class="woo-atikul-checkout-header">
+			<span class="woo-atikul-checkout-header__label"><?php esc_html_e( 'Checkout', 'woo-atikul' ); ?></span>
+			<h1 class="woo-atikul-checkout-header__title"><?php esc_html_e( 'Checkout', 'woo-atikul' ); ?></h1>
+			<hr class="woo-atikul-checkout-header__divider">
+		</header>
+		<?php
+	}
+
+	/**
 	 * Back link on the edit billing/shipping address form.
 	 *
 	 * @since    1.0.0

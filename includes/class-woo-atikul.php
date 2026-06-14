@@ -182,6 +182,9 @@ class Woo_Atikul
 		$this->loader->add_filter('woo_atikul_pending_payment_instruction', $plugin_public, 'pending_payment_instruction', 10, 2);
 		$this->loader->add_action('woocommerce_before_thankyou', $plugin_public, 'suppress_default_pending_payment_output', 5);
 		$this->loader->add_action('woocommerce_before_edit_account_address_form', $plugin_public, 'render_back_to_addresses_link');
+		$this->loader->add_action('woocommerce_before_checkout_form', $plugin_public, 'render_checkout_page_header', 1);
+		$this->loader->add_action('woocommerce_before_cart', $plugin_public, 'render_cart_page_header', 1);
+		$this->loader->add_action('woocommerce_cart_is_empty', $plugin_public, 'render_cart_page_header', 1);
 	}
 
 	/**
