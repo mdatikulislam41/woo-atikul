@@ -11,18 +11,29 @@ body.logged-in.woocommerce-account .woocommerce-page {
   --woo-atikul-green-dark: #185748;
   --woo-atikul-layout-top: 12.5rem;
   --woo-atikul-letter-spacing: 0.12em;
+  --woo-atikul-container-width: min(90%, 1200px);
+  margin-block-start: var(--woo-atikul-layout-top);
   color: var(--woo-atikul-text);
 }
 /* Page shell */
-body.logged-in.woocommerce-account .woocommerce {
+/* body.logged-in.woocommerce-account .woocommerce {
   display: flex;
-  /* grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); */
   gap: 48px;
   align-items: start;
   width: min(100%, 1200px);
   margin-right: auto;
   margin-left: auto;
   margin-block-start: var(--woo-atikul-layout-top);
+  margin-block-end: 6.25rem;
+} */
+.woo-atikul-my-account-content {
+  display: flex;
+  gap: 48px;
+  align-items: start;
+  width: var(--woo-atikul-container-width);
+  margin-right: auto;
+  margin-left: auto;
+  /* margin-block-start: var(--woo-atikul-layout-top); */
   margin-block-end: 6.25rem;
 }
 
@@ -925,4 +936,50 @@ address {
 fieldset legend {
   font-weight: bold;
   font-size: 18px;
+}
+.woo-atikul-my-account-header__divider {
+  margin-block-end: 40px;
+  border: 0;
+  border-block-end: 1px solid var(--woo-atikul-border);
+}
+.woo-atikul-my-account-header__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--woo-atikul-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--woo-atikul-letter-spacing);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+.woo-atikul-myaccount-breadcrumb,
+.woo-atikul-my-account-header {
+  width: var(--woo-atikul-container-width);
+  margin-right: auto;
+  margin-left: auto;
+}
+.woo-atikul-myaccount-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  /* margin-block-start: var(--woo-atikul-layout-top); */
+  margin-block-end: 20px;
+  color: var(--woo-atikul-muted);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: var(--woo-atikul-letter-spacing);
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.woo-atikul-my-account-header__label {
+  display: block;
+  margin-bottom: 8px;
+  color: var(--woo-atikul-green);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  line-height: 1.4;
+  text-transform: uppercase;
 }

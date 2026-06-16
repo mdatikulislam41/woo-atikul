@@ -11,22 +11,28 @@
   --woo-atikul-notice-text: #1f6f5d;
   --woo-atikul-layout-top: 12.5rem;
   --woo-atikul-letter-spacing: 0.12em;
-
+  --woo-atikul-container-width: min(100%, 1200px);
   color: var(--woo-atikul-text);
 }
 
 /* Layout wrapper */
 .woo-atikul-thankyou {
-  width: min(100%, 1200px);
-  margin-right: auto;
-  margin-left: auto;
   margin-block-start: var(--woo-atikul-layout-top);
   margin-block-end: 6.25rem;
 }
-
+.woo-atikul-thankyou {
+  > :not(.woo-atikul-thankyou-header__divider) {
+    width: min(100%, 1200px);
+    margin-right: auto;
+    margin-left: auto;
+  }
+}
 /* Page header */
 .woo-atikul-thankyou-header {
   margin-bottom: 32px;
+  width: min(100%, 1200px);
+  margin-right: auto;
+  margin-left: auto;
 }
 
 .woo-atikul-thankyou-header__label {
@@ -51,7 +57,8 @@
 .woo-atikul-thankyou-header__divider {
   margin: 0;
   border: 0;
-  border-top: 1px solid var(--woo-atikul-border);
+  border-bottom: 1px solid var(--woo-atikul-border);
+  margin-block-end: 40px;
 }
 
 /* Success message */
@@ -73,10 +80,13 @@
 /* Payment notice */
 .woo-atikul-thankyou-notice {
   margin: 0 0 24px;
-  padding: 18px 22px;
+  padding-block: 18px;
   border-radius: 12px;
   font-size: 15px;
   line-height: 1.45;
+  span {
+    padding-inline: 20px;
+  }
 }
 
 .woo-atikul-thankyou-notice--paid {

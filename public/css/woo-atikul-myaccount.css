@@ -8,6 +8,7 @@ body.woocommerce-account:not(.logged-in) .woocommerce-page {
   --woo-atikul-green: #1f6f5d;
   --woo-atikul-green-dark: #185748;
   --woo-atikul-layout-top: 12.5rem;
+  --woo-atikul-container-width: min(90%, 1200px);
 
   color: var(--woo-atikul-text);
 }
@@ -67,17 +68,25 @@ body.woocommerce-account:not(.logged-in) .entry-content > p:first-of-type {
 } */
 
 body.woocommerce-account:not(.logged-in) .woocommerce {
-  width: min(100%, 1200px);
+  /* width: var(--woo-atikul-container-width); */
+  /* margin-right: auto; */
+  /* margin-left: auto; */
+  /* margin-block-start: var(--woo-atikul-layout-top); */
+  /* margin-block-end: 6.25rem; */
+}
+.woo-atikul-myaccount-breadcrumb,
+.woo-atikul-my-account-header {
+  width: var(--woo-atikul-container-width);
   margin-right: auto;
   margin-left: auto;
-  /* margin-block-start: var(--woo-atikul-layout-top); */
-  margin-block-end: 6.25rem;
 }
-
 /* Two-column login / register layout */
 body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
 body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
   display: flex;
+  width: var(--woo-atikul-container-width);
+  margin-right: auto;
+  margin-left: auto;
 }
 
 body.woocommerce-account:not(.logged-in) #customer_login .col-1,
@@ -419,7 +428,7 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
   line-height: 1.4;
   text-transform: uppercase;
 }
-.woo-atikul-myaccount-header__label {
+.woo-atikul-my-account-header__label {
   display: block;
   margin-bottom: 8px;
   color: var(--woo-atikul-green);
@@ -429,10 +438,15 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
   line-height: 1.4;
   text-transform: uppercase;
 }
-.woo-atikul-myaccount-header__title {
+.woo-atikul-my-account-header__title {
   margin: 0 0 24px;
   color: var(--woo-atikul-text);
   font-size: clamp(28px, 4vw, 36px);
   font-weight: 700;
   line-height: 1.15;
+}
+.woo-atikul-my-account-header__divider {
+  margin-block-end: 40px;
+  border: 0;
+  border-block-end: 1px solid var(--woo-atikul-border);
 }

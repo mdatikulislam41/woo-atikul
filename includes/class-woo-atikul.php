@@ -184,10 +184,13 @@ class Woo_Atikul
 		$this->loader->add_action('woocommerce_before_edit_account_address_form', $plugin_public, 'render_back_to_addresses_link');
 		$this->loader->add_action('woocommerce_before_checkout_form', $plugin_public, 'render_checkout_page_header', 1);
 		$this->loader->add_action('woocommerce_before_cart', $plugin_public, 'render_cart_page_header', 1);
-		$this->loader->add_action('woocommerce_cart_is_empty', $plugin_public, 'render_cart_page_header', 1);
-		$this->loader->add_action('woocommerce_before_customer_login_form', $plugin_public, 'render_myaccount_page_header', 1);
+		$this->loader->add_action('woocommerce_cart_is_empty_atikul', $plugin_public, 'render_cart_page_header', 1);
+		$this->loader->add_action('woocommerce_before_customer_login_form', $plugin_public, 'render_myaccount_page_header_login', 1);
+		$this->loader->add_action('woo-atikul-account-headder', $plugin_public, 'render_myaccount_page_header_logged', 1);
 
 		// $this->loader->add_action('woocommerce_account_content', $plugin_public, 'render_myaccount_page_header', 1);
+		add_filter('woocommerce_cart_item_removed_notice_type', '__return_false');
+		add_filter('wc_add_to_cart_message', '__return_empty_string');
 	}
 
 	/**
