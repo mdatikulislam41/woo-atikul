@@ -1,15 +1,5 @@
 body.woocommerce-account:not(.logged-in) .woocommerce,
 body.woocommerce-account:not(.logged-in) .woocommerce-page {
-  --woo-atikul-border: #ded8ce;
-  --woo-atikul-border-dark: #cfc7bb;
-  --woo-atikul-text: #111111;
-  --woo-atikul-muted: #69645c;
-  --woo-atikul-surface: #fbfaf7;
-  --woo-atikul-green: #1f6f5d;
-  --woo-atikul-green-dark: #185748;
-  --woo-atikul-layout-top: 5.875rem;
-  --woo-atikul-container-width: min(90%, 1200px);
-
   color: var(--woo-atikul-text);
 }
 
@@ -56,29 +46,12 @@ body.woocommerce-account:not(.logged-in) .entry-content > p:first-of-type {
   line-height: 1.4;
 }
 
-/* body.woocommerce-account:not(.logged-in)
-  .woocommerce:has(#customer_login)::before {
-  display: block;
-  margin-bottom: 32px;
-  color: var(--woo-atikul-text);
-  content: "You're not logged in. Log in or create an account.";
-  font-size: 16px;
-  font-weight: 700;
-  line-height: 1.4;
-} */
-
-body.woocommerce-account:not(.logged-in) .woocommerce {
-  /* width: var(--woo-atikul-container-width); */
-  /* margin-right: auto; */
-  /* margin-left: auto; */
-  /* margin-block-start: var(--woo-atikul-layout-top); */
-  /* margin-block-end: 6.25rem; */
-}
 .woo-atikul-myaccount-breadcrumb,
 .woo-atikul-my-account-header {
   width: var(--woo-atikul-container-width);
   margin-right: auto;
   margin-left: auto;
+  padding-inline-start: var(--woo-atikul-padding-x);
 }
 /* Two-column login / register layout */
 body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
@@ -87,6 +60,7 @@ body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
   width: var(--woo-atikul-container-width);
   margin-right: auto;
   margin-left: auto;
+  padding-inline-start: var(--woo-atikul-padding-x);
 }
 
 body.woocommerce-account:not(.logged-in) #customer_login .col-1,
@@ -419,7 +393,7 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  margin-block-start: var(--woo-atikul-layout-top);
+  padding-block-start: var(--woo-atikul-layout-top);
   margin-block-end: 20px;
   color: var(--woo-atikul-muted);
   font-size: 10px;

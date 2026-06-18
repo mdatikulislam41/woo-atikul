@@ -84,6 +84,15 @@ class Woo_Atikul_Public
 		 * class.
 		 */
 
+		wp_register_style(
+			$this->plugin_name . '-main-base',
+			plugin_dir_url(__FILE__) . 'css/main-base.css',
+			array(),
+			$this->version,
+			'all'
+		);
+		wp_enqueue_style($this->plugin_name . '-main-base');
+
 		if (function_exists('is_order_received_page') && is_order_received_page()) {
 			wp_enqueue_style(
 				$this->plugin_name . '-thankyou',
@@ -198,7 +207,7 @@ class Woo_Atikul_Public
 	 */
 	public function display_payment_method_title()
 	{
-		echo '<h3 class="woo-atikul-payment-title">' . esc_html__('Payment Method', 'woo-atikul') . '</h3>';
+		echo '<h3 class="woo-atikul-payment-title woo-title">' . esc_html__('Payment Method', 'woo-atikul') . '</h3>';
 	}
 
 	/**
@@ -352,13 +361,13 @@ class Woo_Atikul_Public
 		$rendered = true;
 ?>
 		<div>
-			<nav class="woo-atikul-cart-breadcrumb" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
+			<nav class="woo-atikul-cart-breadcrumb geist-mono" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
 				<a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'woo-atikul'); ?></a>
 				<span class="woo-atikul-cart-breadcrumb__sep" aria-hidden="true">/</span>
 				<span class="woo-atikul-cart-breadcrumb__current"><?php esc_html_e('Cart', 'woo-atikul'); ?></span>
 			</nav>
 		</div>
-		<div class="woo-atikul-cart-header__divider">
+		<div class="woo-atikul-cart-header__divider geist">
 			<header class="woo-atikul-cart-header">
 				<span class="woo-atikul-cart-header__label"><?php esc_html_e('Cart', 'woo-atikul'); ?></span>
 				<h1 class="woo-atikul-cart-header__title"><?php esc_html_e('Cart', 'woo-atikul'); ?></h1>
@@ -378,14 +387,14 @@ class Woo_Atikul_Public
 			return;
 		}
 	?>
-		<nav class="woo-atikul-checkout-breadcrumb" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
+		<nav class="woo-atikul-checkout-breadcrumb geist-mono" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
 			<a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'woo-atikul'); ?></a>
 			<span class="woo-atikul-checkout-breadcrumb__sep" aria-hidden="true">/</span>
 			<a href="<?php echo esc_url(wc_get_cart_url()); ?>"><?php esc_html_e('Cart', 'woo-atikul'); ?></a>
 			<span class="woo-atikul-checkout-breadcrumb__sep" aria-hidden="true">/</span>
 			<span class="woo-atikul-checkout-breadcrumb__current"><?php esc_html_e('Checkout', 'woo-atikul'); ?></span>
 		</nav>
-		<div class="woo-atikul-cart-header__divider">
+		<div class="woo-atikul-cart-header__divider geist">
 			<header class="woo-atikul-checkout-header">
 				<span class="woo-atikul-checkout-header__label"><?php esc_html_e('Checkout', 'woo-atikul'); ?></span>
 				<h1 class="woo-atikul-checkout-header__title"><?php esc_html_e('Checkout', 'woo-atikul'); ?></h1>
@@ -406,14 +415,14 @@ class Woo_Atikul_Public
 		}
 	?>
 		<div>
-			<nav class="woo-atikul-myaccount-breadcrumb" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
+			<nav class="woo-atikul-myaccount-breadcrumb geist-mono" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
 				<a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'woo-atikul'); ?></a>
 				<span class="woo-atikul-myaccount-breadcrumb__sep" aria-hidden="true">/</span>
 				<span class="woo-atikul-myaccount-breadcrumb__current"><?php esc_html_e('My Account', 'woo-atikul'); ?></span>
 			</nav>
 		</div>
 
-		<div class="woo-atikul-my-account-header__divider">
+		<div class="woo-atikul-my-account-header__divider geist">
 			<header class="woo-atikul-my-account-header">
 				<span class="woo-atikul-my-account-header__label"><?php esc_html_e('Account', 'woo-atikul'); ?></span>
 				<h1 class="woo-atikul-my-account-header__title"><?php esc_html_e('My Account', 'woo-atikul'); ?></h1>
@@ -449,13 +458,13 @@ class Woo_Atikul_Public
 		}
 	?>
 		<div>
-			<nav class="woo-atikul-myaccount-breadcrumb" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
+			<nav class="woo-atikul-myaccount-breadcrumb geist-mono" aria-label="<?php esc_attr_e('Breadcrumb', 'woo-atikul'); ?>">
 				<a href="<?php echo esc_url(home_url('/')); ?>"><?php esc_html_e('Home', 'woo-atikul'); ?></a>
 				<span class="woo-atikul-myaccount-breadcrumb__sep" aria-hidden="true">/</span>
 				<span class="woo-atikul-myaccount-breadcrumb__current"><?php esc_html_e('My Account', 'woo-atikul'); ?></span>
 			</nav>
 		</div>
-		<div class="woo-atikul-my-account-header__divider">
+		<div class="woo-atikul-my-account-header__divider geist">
 			<header class="woo-atikul-my-account-header">
 				<span class="woo-atikul-my-account-header__label"><?php esc_html_e('Account', 'woo-atikul'); ?></span>
 				<h1 class="woo-atikul-checkout-header__title"><?php esc_html_e('My Account', 'woo-atikul'); ?></h1>

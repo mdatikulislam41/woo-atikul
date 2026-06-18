@@ -1,0 +1,40 @@
+/*
+ * Main base styles for all plugin pages.
+ * Add shared rules here.
+ */
+
+:root {
+  --geist: "Geist", Sans-serif;
+  --geist-mono: "Geist Mono", monospace;
+  --woo-bg: #fbfaf7eb;
+  --woo-atikul-container-width: min(90%, 1300px);
+  --woo-atikul-layout-top: 5.875rem;
+  --woo-atikul-layout-top-mobile: 5rem;
+  --woo-atikul-layout-bottom: 6.25rem;
+  --woo-atikul-border: #ded8ce;
+  --woo-atikul-border-dark: #cfc7bb;
+  --woo-atikul-text: #111111;
+  --woo-atikul-white: #ffffff;
+  --woo-atikul-muted: #69645c;
+  --woo-atikul-surface: #ffffff;
+  --woo-atikul-green: #1f6f5d;
+  --woo-atikul-green-dark: #185748;
+  --woo-atikul-letter-spacing: 0.12em;
+  --woo-atikul-notice-text: #1f6f5d;
+  --woo-atikul-notice-bg: #e8f5f2;
+  --woo-atikul-padding-x: 0px;
+}
+.geist {
+  font-family: var(--geist);
+}
+.geist-mono {
+  font-family: var(--geist-mono);
+}
+.woo-title {
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-family: var(--geist);
+}
+.woo-bg {
+  background-color: var(--woo-bg);
+}

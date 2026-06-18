@@ -1,28 +1,15 @@
 .woocommerce-order-received .woocommerce {
-  --woo-atikul-border: #ded8ce;
-  --woo-atikul-border-dark: #cfc7bb;
-  --woo-atikul-text: #111111;
-  --woo-atikul-muted: #69645c;
-  --woo-atikul-surface: #fbfaf7;
-  --woo-atikul-green: #1f6f5d;
-  --woo-atikul-green-dark: #185748;
-  --woo-atikul-white: #ffffff;
-  --woo-atikul-notice-bg: #e8f5f2;
-  --woo-atikul-notice-text: #1f6f5d;
-  --woo-atikul-layout-top: 5.875rem;
-  --woo-atikul-letter-spacing: 0.12em;
-  --woo-atikul-container-width: min(100%, 1200px);
   color: var(--woo-atikul-text);
 }
 
 /* Layout wrapper */
 .woo-atikul-thankyou {
-  margin-block-start: var(--woo-atikul-layout-top);
-  margin-block-end: 6.25rem;
+  padding-block-start: var(--woo-atikul-layout-top);
+  padding-block-end: 6.25rem;
 }
 .woo-atikul-thankyou {
   > :not(.woo-atikul-thankyou-header__divider) {
-    width: min(100%, 1200px);
+    width: var(--woo-atikul-container-width);
     margin-right: auto;
     margin-left: auto;
   }
@@ -30,7 +17,7 @@
 /* Page header */
 .woo-atikul-thankyou-header {
   margin-bottom: 32px;
-  width: min(100%, 1200px);
+  width: var(--woo-atikul-container-width);
   margin-right: auto;
   margin-left: auto;
 }

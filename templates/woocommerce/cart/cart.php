@@ -13,7 +13,7 @@ defined('ABSPATH') || exit;
 do_action('woocommerce_before_cart');
 ?>
 
-<div class="woo-atikul-cart-layout">
+<div class="woo-atikul-cart-layout geist">
 	<div class="woo-atikul-cart-main">
 		<form class="woocommerce-cart-form" action="<?php echo esc_url(wc_get_cart_url()); ?>" method="post">
 			<?php do_action('woocommerce_before_cart_table'); ?>
