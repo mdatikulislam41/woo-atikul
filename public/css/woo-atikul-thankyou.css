@@ -4,8 +4,7 @@
 
 /* Layout wrapper */
 .woo-atikul-thankyou {
-  padding-block-start: var(--woo-atikul-layout-top);
-  padding-block-end: 6.25rem;
+  padding-block-end: var(--woo-atikul-layout-top);
 }
 .woo-atikul-thankyou {
   > :not(.woo-atikul-thankyou-header__divider) {
@@ -228,6 +227,7 @@
 .woo-atikul-thankyou-summary__footer {
   padding: 18px 20px;
   border-top: 1px solid var(--woo-atikul-border);
+  background-color: var(--woo-bg);
 }
 
 /* Order overview — 4 columns */
@@ -240,7 +240,7 @@
   list-style: none;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--woo-bg);
   overflow: visible;
 }
 
@@ -425,7 +425,7 @@
   margin: 0;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 16px;
-  background: var(--woo-atikul-white);
+  background: var(--woo-bg);
   overflow: hidden;
 }
 
@@ -587,7 +587,7 @@
 
 .woo-atikul-thankyou-actions__btn--secondary {
   border: 1px solid var(--woo-atikul-text);
-  background: #ffffff;
+  background: var(--woo-bg);
   color: var(--woo-atikul-text);
 }
 

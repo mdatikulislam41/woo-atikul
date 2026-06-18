@@ -128,7 +128,7 @@ body.woocommerce-account:not(.logged-in) #customer_login .woocommerce-Input,
   padding: 0 14px;
   border: 1px solid var(--woo-atikul-border);
   border-radius: 9px;
-  background: #ffffff;
+  background: var(--woo-bg);
   color: var(--woo-atikul-text);
   font-size: 15px;
   line-height: 56px;
@@ -393,7 +393,6 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
   flex-wrap: wrap;
   align-items: center;
   gap: 8px;
-  padding-block-start: var(--woo-atikul-layout-top);
   margin-block-end: 20px;
   color: var(--woo-atikul-muted);
   font-size: 10px;

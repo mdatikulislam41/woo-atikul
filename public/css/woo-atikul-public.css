@@ -5,9 +5,7 @@
 .woo-atik-mobile {
   display: none;
 }
-.woocommerce {
-  padding-block-start: var(--woo-atikul-layout-top);
-}
+
 .woocommerce-checkout .woocommerce {
   color: var(--woo-atikul-text);
 }
@@ -34,17 +32,15 @@
   min-width: 0;
 }
 .woo-atikul-empty-cart {
-}
-.woo-atikul-empty-cart {
   width: min(90%, 1100px);
-  padding-block-end: var(--woo-atikul-layout-bottom);
+
   margin-inline: auto;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--woo-bg);
   text-align: center;
-  padding-block-end: 40px;
-  padding-block-start: 20px;
+  padding-block-end: 50px;
+  padding-block-start: 50px;
 }
 
 .woo-atikul-empty-cart .cart-empty,
@@ -143,7 +139,7 @@
   overflow: hidden;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 12px;
-  background: var(--woo-atikul-surface);
+  background: var(--woo-bg);
 }
 
 .woo-atikul-cart-product__thumb img {
@@ -198,6 +194,7 @@
 }
 .quantity.buttons-added {
   display: flex;
+  background-color: var(--woo-bg);
 }
 .woo-atikul-quantity-control .qty {
   width: 48px;
@@ -276,7 +273,7 @@
   padding: 0 22px;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--woo-bg);
   color: var(--woo-atikul-text);
   font-size: 14px;
   font-weight: 500;
@@ -289,7 +286,7 @@ button.button[name="update_cart"] {
   overflow: hidden;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--woo-bg);
 }
 
 .woo-atikul-cart-totals h2 {
@@ -438,8 +435,8 @@ p#coupon-error-notice {
   }
   .woo-atikul-cart-layout {
     gap: 34px;
-    margin-block-start: 5rem;
-    margin-block-end: 4.5rem;
+    padding-block-start: 5rem;
+    padding-block-end: 4.5rem;
   }
   .woo-atikul-cart-header,
   .woo-atikul-checkout-header {
@@ -477,7 +474,7 @@ p#coupon-error-notice {
     padding: 16px;
     border: 1px solid var(--woo-atikul-border);
     border-radius: 14px;
-    background: #ffffff;
+    background: var(--woo-bg);
   }
 
   .woo-atikul-cart-table td {
@@ -611,9 +608,6 @@ p#coupon-error-notice {
   .woo-atikul-cart-actions > .button {
     justify-self: start;
   }
-  .woocommerce {
-    margin-block-start: var(--woo-atikul-layout-top-mobile);
-  }
 }
 
 /* New css */
@@ -648,7 +642,7 @@ form.checkout_coupon button[name="apply_coupon"] {
   padding: 0 22px;
   border: 1px solid var(--woo-atikul-border-dark);
   border-radius: 999px;
-  background: #ffffff;
+  background: var(--woo-bg);
   color: var(--woo-atikul-text);
   font-size: 14px;
   font-weight: 500;
@@ -668,7 +662,7 @@ form.checkout_coupon button[name="apply_coupon"] {
   border: 1px solid #cfc7bb !important;
 }
 .woocommerce table.shop_table th {
-  background-color: #fff !important;
+  background-color: var(--woo-bg) !important;
 }
 
 /* Cart & checkout page headers */
@@ -769,10 +763,13 @@ form#woocommerce-checkout-form-coupon {
 .woocommerce-checkout form.checkout_coupon,
 .woocommerce-checkout form.login {
   width: var(--woo-atikul-container-width);
+
   margin-right: auto;
   margin-left: auto;
 }
-
+.woo-atikul-checkout {
+  padding-block-end: var(--woo-atikul-layout-bottom);
+}
 .woocommerce-checkout .woocommerce-form-coupon-toggle,
 .woocommerce-checkout .woocommerce-form-login-toggle {
   margin-block-start: 0;
@@ -788,7 +785,7 @@ form#woocommerce-checkout-form-coupon {
 .woocommerce-checkout .woocommerce-error,
 .woocommerce-checkout .woocommerce-message {
   border-radius: 9px;
-  background: #ffffff !important;
+  background: var(--woo-bg) !important;
   color: var(--woo-atikul-text);
   font-size: 14px;
   line-height: 1.45;
@@ -839,11 +836,7 @@ form#woocommerce-checkout-form-coupon {
   padding: 18px;
   border: 1px solid var(--woo-atikul-border);
   border-radius: 12px;
-  background: #ffffff;
-}
-
-.woo-atikul-checkout {
-  margin-block-end: 8rem;
+  background: var(--woo-bg);
 }
 
 .woo-atikul-checkout-layout {
@@ -935,7 +928,7 @@ form#woocommerce-checkout-form-coupon {
   padding: 0 14px;
   border: 1px solid var(--woo-atikul-border);
   border-radius: 9px;
-  background: #ffffff;
+  background: var(--woo-bg);
   color: var(--woo-atikul-text);
   font-size: 15px;
   line-height: 56px;
@@ -1168,7 +1161,7 @@ form#woocommerce-checkout-form-coupon {
   width: 100%;
   border: 1px solid var(--woo-atikul-border);
   border-radius: 12px;
-  background: #ffffff;
+  background: var(--woo-bg);
   border-collapse: separate;
   border-spacing: 0;
 }
@@ -1507,7 +1500,7 @@ form#woocommerce-checkout-form-coupon {
   }
   .woocommerce table.shop_table_responsive tr:nth-child(2n) td,
   .woocommerce-page table.shop_table_responsive tr:nth-child(2n) td {
-    background-color: #fff !important;
+    background-color: var(--woo-bg) !important;
   }
 }
 
@@ -1548,17 +1541,25 @@ form#woocommerce-checkout-form-coupon {
 input#coupon_code,
 input#billing_email,
 input#billing_first_name,
+input#shipping_first_name,
 input#billing_last_name,
+input#shipping_last_name,
 input#billing_company,
+input#shipping_company,
 input#billing_address_1,
+input#shipping_address_1,
 input#billing_address_2,
+input#shipping_address_2,
 input#billing_postcode,
+input#shipping_postcode,
 input#billing_city,
+input#shipping_city,
 input#billing_phone,
 textarea#order_comments {
   border: 0 solid #ededed;
   --tw-bg-opacity: 1;
-  background-color: rgba(255, 255, 255, var(--tw-bg-opacity));
+  /* background-color: rgba(255, 255, 255, var(--tw-bg-opacity)); */
+  background-color: var(--woo-bg);
   border-radius: 0.25rem;
   border-width: 2px;
   padding-top: 15px;
@@ -1583,7 +1584,7 @@ p#billing_last_name_description {
   color: red;
 }
 #payment .payment_methods > .wc_payment_method > label {
-  background-color: #fff !important;
+  background-color: var(--woo-bg) !important;
   /* padding: 0px !important; */
   padding-inline-start: 16px !important;
 }

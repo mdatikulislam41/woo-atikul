@@ -38,3 +38,13 @@
 .woo-bg {
   background-color: var(--woo-bg);
 }
+div.woocommerce {
+  background-color: var(--woo-bg);
+  padding-block-start: var(--woo-atikul-layout-top);
+  padding-block-end: var(--woo-atikul-layout-bottom);
+}
+@media (max-width: 768px) {
+  div.woocommerce {
+    padding-block-start: var(--woo-atikul-layout-top-mobile) !important;
+  }
+}
