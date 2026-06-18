@@ -7,7 +7,7 @@ body.woocommerce-account:not(.logged-in) .woocommerce-page {
   --woo-atikul-surface: #fbfaf7;
   --woo-atikul-green: #1f6f5d;
   --woo-atikul-green-dark: #185748;
-  --woo-atikul-layout-top: 12.5rem;
+  --woo-atikul-layout-top: 5.875rem;
   --woo-atikul-container-width: min(90%, 1200px);
 
   color: var(--woo-atikul-text);
