@@ -191,6 +191,17 @@ class Woo_Atikul
 		// $this->loader->add_action('woocommerce_account_content', $plugin_public, 'render_myaccount_page_header', 1);
 		add_filter('woocommerce_cart_item_removed_notice_type', '__return_false');
 		add_filter('wc_add_to_cart_message', '__return_empty_string');
+
+
+
+		add_filter('woocommerce_checkout_must_be_logged_in_message', function ($message) {
+
+			if ($message === __('You must be logged in to check out. atikul', 'woocommerce')) {
+				$message = '<div class="my-custom-wrapper">' . $message . '</div>';
+			}
+
+			return $message;
+		});
 	}
 
 	/**

@@ -54,40 +54,42 @@ remove_action('woocommerce_thankyou', 'woocommerce_order_details_table_customer_
 			<?php endif; ?>
 		<?php endif; ?>
 
-		<div class="woo-atikul-thankyou-summary">
-			<ul class="woocommerce-order-overview woo-atikul-thankyou-overview order_details">
+		<section>
+			<div class="woo-atikul-thankyou-summary">
+				<ul class="woocommerce-order-overview woo-atikul-thankyou-overview order_details">
 
-				<li class="woocommerce-order-overview__order order">
-					<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Order number', 'woo-atikul'); ?></span>
-					<strong class="woo-atikul-thankyou-overview__value">#<?php echo esc_html($order->get_order_number()); ?></strong>
-				</li>
-
-				<li class="woocommerce-order-overview__date date">
-					<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Date', 'woo-atikul'); ?></span>
-					<strong class="woo-atikul-thankyou-overview__value"><?php echo esc_html(wc_format_datetime($order->get_date_created())); ?></strong>
-				</li>
-
-				<li class="woocommerce-order-overview__total total">
-					<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Total', 'woo-atikul'); ?></span>
-					<strong class="woo-atikul-thankyou-overview__value"><?php echo wp_kses_post($order->get_formatted_order_total()); ?></strong>
-				</li>
-
-				<?php if ($order->get_payment_method_title()) : ?>
-					<li class="woocommerce-order-overview__payment-method method">
-						<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Payment method', 'woo-atikul'); ?></span>
-						<strong class="woo-atikul-thankyou-overview__value"><?php echo wp_kses_post($order->get_payment_method_title()); ?></strong>
+					<li class="woocommerce-order-overview__order order">
+						<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Order number', 'woo-atikul'); ?></span>
+						<strong class="woo-atikul-thankyou-overview__value">#<?php echo esc_html($order->get_order_number()); ?></strong>
 					</li>
-				<?php endif; ?>
 
-			</ul>
+					<li class="woocommerce-order-overview__date date">
+						<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Date', 'woo-atikul'); ?></span>
+						<strong class="woo-atikul-thankyou-overview__value"><?php echo esc_html(wc_format_datetime($order->get_date_created())); ?></strong>
+					</li>
 
-			<div class="woo-atikul-thankyou-summary__footer">
-				<span class="woo-atikul-thankyou-status woo-atikul-thankyou-status--<?php echo esc_attr($order->get_status()); ?>">
-					<span class="woo-atikul-thankyou-status__dot" aria-hidden="true"></span>
-					<?php echo esc_html(wc_get_order_status_name($order->get_status())); ?>
-				</span>
+					<li class="woocommerce-order-overview__total total">
+						<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Total', 'woo-atikul'); ?></span>
+						<strong class="woo-atikul-thankyou-overview__value"><?php echo wp_kses_post($order->get_formatted_order_total()); ?></strong>
+					</li>
+
+					<?php if ($order->get_payment_method_title()) : ?>
+						<li class="woocommerce-order-overview__payment-method method">
+							<span class="woo-atikul-thankyou-overview__label"><?php esc_html_e('Payment method', 'woo-atikul'); ?></span>
+							<strong class="woo-atikul-thankyou-overview__value"><?php echo wp_kses_post($order->get_payment_method_title()); ?></strong>
+						</li>
+					<?php endif; ?>
+
+				</ul>
+
+				<div class="woo-atikul-thankyou-summary__footer">
+					<span class="woo-atikul-thankyou-status woo-atikul-thankyou-status--<?php echo esc_attr($order->get_status()); ?>">
+						<span class="woo-atikul-thankyou-status__dot" aria-hidden="true"></span>
+						<?php echo esc_html(wc_get_order_status_name($order->get_status())); ?>
+					</span>
+				</div>
 			</div>
-		</div>
+		</section>
 
 		<?php if (! $order->has_status('failed') && empty($pending_instruction)) : ?>
 			<div class="woo-atikul-thankyou-payment-info">

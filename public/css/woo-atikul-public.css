@@ -11,25 +11,44 @@
 }
 .woocommerce-notices-wrapper {
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
 }
 .woo-atikul-cart-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(320px, 360px);
+  /* display: grid; */
+  /* grid-template-columns: minmax(0, 1fr) minmax(320px, 360px); */
   gap: 32px;
   align-items: start;
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
   margin-block-start: 0;
   padding-block-end: var(--woo-atikul-layout-bottom);
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
-
-.woo-atikul-cart-main,
+.woo-atikul-cart-layout {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
 .woo-atikul-cart-summary {
-  min-width: 0;
+  width: 100%;
+}
+.woo-atikul-cart-main {
+  width: 100%;
+}
+@media (min-width: 1024px) {
+  .woo-atikul-cart-layout {
+    flex-direction: row;
+  }
+  .woo-atikul-cart-main {
+    width: 65%;
+  }
+  .woo-atikul-cart-summary {
+    width: 35%;
+  }
 }
 .woo-atikul-empty-cart {
   width: min(90%, 1100px);
@@ -48,6 +67,7 @@
   color: var(--woo-atikul-text);
   font-size: 20px;
   line-height: 1.4;
+  font-family: var(--geist);
   background: transparent;
   border: 0;
   margin: 0;
@@ -69,8 +89,9 @@
   background: var(--woo-atikul-green);
   color: #ffffff;
   font-size: 18px;
-  font-weight: 600;
+  font-weight: 400;
   text-decoration: none;
+  font-family: "Geist Mono";
 }
 
 .woocommerce-cart .woo-atikul-empty-cart .button:hover,
@@ -95,12 +116,13 @@
   padding: 0 0 14px;
   border-bottom: 1px solid var(--woo-atikul-border);
   color: var(--woo-atikul-text);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 600 !important;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-align: left;
   text-transform: uppercase;
+  font-family: var(--geist-mono);
 }
 
 .woo-atikul-cart-table td {
@@ -293,17 +315,21 @@ button.button[name="update_cart"] {
   margin: 0;
   padding: 22px 16px;
   border-bottom: 1px solid var(--woo-atikul-border);
-  font-size: 10px;
+  font-size: 14px;
   font-weight: 700;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
+  font-weight: 400 !important;
+  font-family: var(--geist-mono);
 }
-
 .woo-atikul-cart-totals table {
   width: 100%;
   margin: 0;
-  border-collapse: collapse;
+  border-collapse: collapse !important;
+}
+.woo-atikul-cart-totals table tr {
+  border-bottom: 1px solid var(--woo-atikul-border) !important;
 }
 
 .woo-atikul-cart-totals th,
@@ -311,18 +337,17 @@ button.button[name="update_cart"] {
   padding: 18px 16px;
   border-bottom: 1px solid var(--woo-atikul-border);
   color: var(--woo-atikul-text);
-  font-size: 14px;
-  font-weight: 400;
   line-height: 1.45;
   vertical-align: top;
+  font-weight: 400 !important;
+  font-family: var(--geist-mono);
 }
 
 .woo-atikul-cart-totals th {
   width: 40%;
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: var(--woo-atikul-letter-spacing);
+  font-size: 14px;
   text-align: left;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   text-transform: uppercase;
 }
 
@@ -650,12 +675,12 @@ form.checkout_coupon button[name="apply_coupon"] {
 }
 .atik_checkout_button:hover,
 .atik_checkout_button:focus {
-  background-color: #16437e;
+  background-color: var(--woo-atikul-hover-bg);
   color: #ffffff;
 }
 
 .atik_checkout_button:active {
-  background: #09223b;
+  background: var(--woo-atikul-hover-bg);
   color: rgb(255, 255, 255, 0.7);
 }
 .woocommerce .coupon .button {
@@ -685,9 +710,10 @@ body.woocommerce-checkout:not(.woocommerce-order-received) .page-title {
 .woo-atikul-checkout-header,
 form#woocommerce-checkout-form-coupon {
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
 
 .woo-atikul-cart-breadcrumb,
@@ -763,7 +789,7 @@ form#woocommerce-checkout-form-coupon {
 .woocommerce-checkout form.checkout_coupon,
 .woocommerce-checkout form.login {
   width: var(--woo-atikul-container-width);
-
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
 }
@@ -865,7 +891,7 @@ form#woocommerce-checkout-form-coupon {
 .woo-atikul-checkout-fields h3,
 .woo-atikul-checkout-sidebar > h3 {
   margin: 0 0 22px;
-  color: var(--woo-atikul-text);
+  color: var(--woo-atikul-heading);
   font-size: 22px;
   font-weight: 700;
   line-height: 1.2;
@@ -906,8 +932,9 @@ form#woocommerce-checkout-form-coupon {
 .woo-atikul-checkout label,
 .woo-atikul-checkout-payment label {
   color: var(--woo-atikul-text);
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--geist-mono);
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
@@ -1071,8 +1098,9 @@ form#woocommerce-checkout-form-coupon {
   padding-bottom: 12px;
   border-bottom: 1px solid var(--woo-atikul-border);
   color: var(--woo-atikul-text);
-  font-size: 10px;
-  font-weight: 700;
+  font-family: var(--geist-mono);
+  font-size: 14px;
+  font-weight: 600;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
@@ -1116,9 +1144,11 @@ form#woocommerce-checkout-form-coupon {
 
 .woo-atikul-checkout-product__body strong {
   display: block;
-  color: var(--woo-atikul-text);
-  font-size: 15px;
+  color: var(--woo-atikul-black);
+  font-size: 16px;
   line-height: 1.25;
+  font-family: "Geist Mono";
+  font-weight: 500;
 }
 
 .woo-atikul-checkout-product__body .product-quantity {
@@ -1138,10 +1168,15 @@ form#woocommerce-checkout-form-coupon {
   margin: 0;
 }
 
-.woo-atikul-checkout-product__total {
-  color: var(--woo-atikul-text);
-  font-size: 14px;
+tr span.woocommerce-Price-amount.amount {
+  color: var(--woo-atikul-black);
+  font-size: 16px !important;
   white-space: nowrap;
+  font-weight: 400 !important;
+}
+tr.order-total span.woocommerce-Price-amount.amount {
+  font-size: 20px !important;
+  font-weight: 700 !important;
 }
 
 .woo-atikul-checkout-totals {
@@ -1184,8 +1219,9 @@ form#woocommerce-checkout-form-coupon {
 
 .woo-atikul-checkout-totals th {
   width: 44%;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400 !important;
+  font-family: var(--geist-mono);
   letter-spacing: var(--woo-atikul-letter-spacing);
   text-align: left;
   text-transform: uppercase;
@@ -1317,7 +1353,7 @@ form#woocommerce-checkout-form-coupon {
 .woo-atikul-checkout-payment #place_order:hover,
 .woo-atikul-checkout-payment #place_order:focus {
   border-color: var(--woo-atikul-green-dark);
-  background: var(--woo-atikul-green-dark);
+  background: var(--woo-atikul-hover-bg) !important;
   color: #ffffff;
 }
 
@@ -1353,6 +1389,7 @@ form#woocommerce-checkout-form-coupon {
   .woocommerce-checkout form.login {
     /* width: min(100% - 16px, 1200px); */
     width: var(--woo-atikul-container-width);
+    box-sizing: border-box;
   }
 
   .woo-atikul-checkout-field-grid,

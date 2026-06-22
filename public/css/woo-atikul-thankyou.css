@@ -9,6 +9,8 @@
 .woo-atikul-thankyou {
   > :not(.woo-atikul-thankyou-header__divider) {
     width: var(--woo-atikul-container-width);
+    padding: var(--woo-atikul-padding-x);
+    box-sizing: border-box;
     margin-right: auto;
     margin-left: auto;
   }
@@ -17,8 +19,10 @@
 .woo-atikul-thankyou-header {
   margin-bottom: 32px;
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
+  padding: var(--woo-atikul-padding-x);
 }
 
 .woo-atikul-thankyou-header__label {
@@ -259,18 +263,18 @@
 
 .woo-atikul-thankyou-overview__label {
   color: var(--woo-atikul-muted);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
+  font-family: "Geist Mono";
 }
 
 .woo-atikul-thankyou-overview__value {
   color: var(--woo-atikul-text);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.3;
+  font-size: 17px !important;
+  font-weight: 400;
 }
 
 /* Status badge */
@@ -325,18 +329,18 @@
 .woo-atikul-thankyou-details__products {
   margin-bottom: 24px;
 }
-
 .woo-atikul-thankyou-products__head {
   display: flex;
   justify-content: space-between;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--woo-atikul-border);
   color: var(--woo-atikul-text);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px !important;
+  font-weight: 600;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
+  font-family: var(--geist-mono);
 }
 
 .woo-atikul-thankyou-product {
@@ -433,11 +437,12 @@
   padding: 20px 22px;
   border-bottom: 1px solid var(--woo-atikul-border);
   color: var(--woo-atikul-text);
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
+  font-family: var(--geist-mono);
 }
 
 .woo-atikul-thankyou-totals__row {
@@ -458,13 +463,19 @@
 
 .woo-atikul-thankyou-totals__label {
   flex: 1 1 auto;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 400;
   letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
+  font-family: var(--geist-mono);
 }
-
+.woo-atikul-thankyou-totals__value span.woocommerce-Price-amount.amount {
+  color: var(--woo-atikul-black);
+  font-size: 16px !important;
+  white-space: nowrap;
+  font-weight: 400 !important;
+}
 .woo-atikul-thankyou-totals__value {
   flex: 0 0 auto;
   font-size: 14px;
@@ -658,11 +669,6 @@
 }
 
 @media (max-width: 768px) {
-  .woo-atikul-thankyou {
-    margin-block-start: 5rem;
-    margin-block-end: 4.5rem;
-  }
-
   .woo-atikul-thankyou-overview {
     grid-template-columns: 1fr;
   }
@@ -694,10 +700,6 @@
 
   .woo-atikul-thankyou-products__head {
     display: none;
-  }
-
-  .woo-atikul-thankyou-product {
-    border-bottom: 0;
   }
 
   .woo-atikul-thankyou-product__thumb {
@@ -749,7 +751,9 @@
   margin: 0px !important;
 }
 .woocommerce ul.order_details li {
-  margin-inline-start: 20px !important;
+  margin: 0px !important;
+  padding-right: unset !important;
+  padding-left: 15px !important;
 }
 .woo-atikul-thankyou-payment-info {
   margin: 0 0 40px;

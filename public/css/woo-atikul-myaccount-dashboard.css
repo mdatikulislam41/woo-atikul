@@ -8,10 +8,11 @@ body.logged-in.woocommerce-account .woocommerce-page {
   gap: 48px;
   align-items: start;
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
   padding-block-end: var(--woo-atikul-layout-bottom);
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
 
 /* Page title */
@@ -932,9 +933,10 @@ fieldset legend {
 .woo-atikul-myaccount-breadcrumb,
 .woo-atikul-my-account-header {
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
 .woo-atikul-myaccount-breadcrumb {
   display: flex;

@@ -49,18 +49,20 @@ body.woocommerce-account:not(.logged-in) .entry-content > p:first-of-type {
 .woo-atikul-myaccount-breadcrumb,
 .woo-atikul-my-account-header {
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
 /* Two-column login / register layout */
 body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
 body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
   display: flex;
   width: var(--woo-atikul-container-width);
+  box-sizing: border-box;
   margin-right: auto;
   margin-left: auto;
-  padding-inline-start: var(--woo-atikul-padding-x);
+  padding-inline: var(--woo-atikul-padding-x);
 }
 
 body.woocommerce-account:not(.logged-in) #customer_login .col-1,
@@ -104,10 +106,11 @@ body.woocommerce-account:not(.logged-in) #customer_login .form-row {
 body.woocommerce-account:not(.logged-in) #customer_login label,
 label[for="user_login"] {
   display: flex;
-  color: var(--woo-atikul-muted);
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
+  color: var(--woo-atikul-text);
+  font-family: var(--geist-mono);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: var(--woo-atikul-letter-spacing);
   line-height: 1.4;
   text-transform: uppercase;
   margin-inline-end: 0.625rem;
@@ -330,9 +333,9 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
 
 /* Responsive */
 @media (max-width: 900px) {
-  body.woocommerce-account:not(.logged-in) .woocommerce {
+  /* body.woocommerce-account:not(.logged-in) .woocommerce {
     width: min(100% - 32px, 1200px);
-  }
+  } */
 
   body.woocommerce-account:not(.logged-in) #customer_login.col2-set,
   body.woocommerce-account:not(.logged-in) #customer_login.u-columns {
@@ -356,10 +359,10 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
 }
 
 @media (max-width: 768px) {
-  body.woocommerce-account:not(.logged-in) .woocommerce {
+  /* body.woocommerce-account:not(.logged-in) .woocommerce {
     margin-block-start: 5rem;
     margin-block-end: 4.5rem;
-  }
+  } */
 
   body.woocommerce-account:not(.logged-in)
     .woocommerce-form-login
@@ -383,11 +386,11 @@ body.woocommerce-account:not(.logged-in) .woocommerce-message {
   }
 }
 
-@media (max-width: 700px) {
+/* @media (max-width: 700px) {
   body.woocommerce-account:not(.logged-in) .woocommerce {
     width: min(100% - 16px, 1200px);
   }
-}
+} */
 .woo-atikul-myaccount-breadcrumb {
   display: flex;
   flex-wrap: wrap;

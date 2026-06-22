@@ -7,14 +7,16 @@
   --geist: "Geist", Sans-serif;
   --geist-mono: "Geist Mono", monospace;
   --woo-bg: #fbfaf7eb;
-  --woo-atikul-container-width: min(90%, 1300px);
+  --woo-atikul-container-width: min(100%, 1320px);
   --woo-atikul-layout-top: 5.875rem;
   --woo-atikul-layout-top-mobile: 5rem;
   --woo-atikul-layout-bottom: 6.25rem;
   --woo-atikul-border: #ded8ce;
   --woo-atikul-border-dark: #cfc7bb;
-  --woo-atikul-text: #111111;
+  --woo-atikul-text: #555654;
+  --woo-atikul-heading: #000000;
   --woo-atikul-white: #ffffff;
+  --woo-atikul-black: #000000;
   --woo-atikul-muted: #69645c;
   --woo-atikul-surface: #ffffff;
   --woo-atikul-green: #1f6f5d;
@@ -22,7 +24,8 @@
   --woo-atikul-letter-spacing: 0.12em;
   --woo-atikul-notice-text: #1f6f5d;
   --woo-atikul-notice-bg: #e8f5f2;
-  --woo-atikul-padding-x: 0px;
+  --woo-atikul-hover-bg: #00432f;
+  --woo-atikul-padding-x: 10px;
 }
 .geist {
   font-family: var(--geist);
@@ -37,6 +40,14 @@
 }
 .woo-bg {
   background-color: var(--woo-bg);
+}
+.woo-container {
+  width: var(--woo-atikul-container-width);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--woo-atikul-padding-x);
+  padding-right: var(--woo-atikul-padding-x);
+  box-sizing: border-box;
 }
 div.woocommerce {
   background-color: var(--woo-bg);
